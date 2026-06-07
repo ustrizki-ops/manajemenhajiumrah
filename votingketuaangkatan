@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pemilihan Pengurus Angkatan - IAI Ma'arif Darul Fikri & PT Travelbook</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#f8f7f4;color:#1a1a18;min-height:100vh}
+.top-bar{background:#fff;border-bottom:1px solid rgba(0,0,0,.08);padding:12px 16px;text-align:center}
+.top-title{font-size:15px;font-weight:600;color:#1a1a18}
+.top-sub{font-size:12px;color:#888;margin-top:2px}
+.container{max-width:680px;margin:0 auto;padding:1rem}
+.phase-bar{display:flex;border:1px solid #e5e3db;border-radius:12px;overflow:hidden;margin-bottom:1.25rem;background:#fff}
+.phase-btn{flex:1;padding:10px 4px;font-size:11px;font-weight:500;background:transparent;border:none;cursor:pointer;color:#888;transition:all .2s;text-align:center;border-right:1px solid #e5e3db}
+.phase-btn:last-child{border-right:none}
+.phase-btn.active{background:#dbeeff;color:#185FA5}
+.phase-btn.done{background:#dcf5e7;color:#0F6E56}
+.panel{display:none}.panel.active{display:block}
+.pos-card{background:#fff;border:1px solid #e5e3db;border-radius:12px;margin-bottom:10px;overflow:hidden}
+.pos-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;cursor:pointer;user-select:none}
+.pos-header-left{display:flex;align-items:center;gap:10px}
+.pos-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pos-title{font-size:13px;font-weight:600;color:#1a1a18}
+.pos-quota{font-size:11px;color:#888;margin-top:1px}
+.pos-count{font-size:11px;padding:3px 8px;border-radius:20px;font-weight:500}
+.pos-body{padding:0 14px 12px;border-top:1px solid #e5e3db}
+.candidate-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #f0ede8}
+.candidate-row:last-of-type{border-bottom:none}
+.cand-num{width:20px;height:20px;border-radius:50%;background:#f0ede8;font-size:11px;font-weight:500;color:#888;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cand-name{flex:1;font-size:13px;color:#1a1a18}
+.cand-del{background:none;border:none;cursor:pointer;color:#bbb;padding:2px 4px;border-radius:4px;font-size:13px;line-height:1;transition:color .15s}
+.cand-del:hover{color:#e24b4a}
+.add-row{display:flex;gap:6px;margin-top:8px}
+.add-row input{flex:1;font-size:13px;padding:7px 10px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;outline:none}
+.add-row input:focus{border-color:#378ADD}
+.add-btn{padding:7px 12px;border:1px solid #378ADD;border-radius:8px;background:#dbeeff;color:#185FA5;font-size:12px;cursor:pointer;font-weight:500;white-space:nowrap}
+.matkul-row{display:flex;gap:6px;margin-bottom:6px;align-items:center}
+.matkul-row input{flex:1;font-size:12px;padding:5px 8px;border:1px solid #e5e3db;border-radius:8px;background:#fff;color:#1a1a18;outline:none}
+.matkul-row input:focus{border-color:#378ADD}
+.matkul-del{background:none;border:none;cursor:pointer;color:#bbb;padding:2px 5px;border-radius:4px;font-size:13px}
+.matkul-del:hover{color:#e24b4a}
+.action-bar{display:flex;gap:8px;margin-top:1rem;flex-wrap:wrap}
+.btn-primary{padding:9px 18px;border:none;border-radius:8px;background:#185FA5;color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:opacity .15s}
+.btn-primary:hover{opacity:.85}
+.btn-secondary{padding:9px 18px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#666;font-size:13px;cursor:pointer;transition:background .15s}
+.btn-secondary:hover{background:#f0ede8}
+.btn-danger{padding:9px 18px;border:1px solid #f09595;border-radius:8px;background:transparent;color:#e24b4a;font-size:13px;cursor:pointer}
+.notice{padding:10px 14px;border-radius:8px;font-size:12px;line-height:1.6;margin-bottom:1rem}
+.notice-info{background:#dbeeff;color:#185FA5}
+.notice-warn{background:#fdf3da;color:#854F0B}
+.notice-success{background:#dcf5e7;color:#0F6E56}
+.notice-danger{background:#fde8e8;color:#a32d2d}
+.poll-card{background:#fff;border:1px solid #e5e3db;border-radius:12px;margin-bottom:10px;overflow:hidden}
+.poll-header{padding:12px 14px;border-bottom:1px solid #e5e3db}
+.poll-title{font-size:14px;font-weight:600;color:#1a1a18;margin-bottom:2px}
+.poll-meta{font-size:11px;color:#888}
+.poll-opts{padding:10px 14px;display:flex;flex-direction:column;gap:7px}
+.poll-opt{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid #e5e3db;border-radius:8px;cursor:pointer;transition:all .15s}
+.poll-opt:hover{border-color:#378ADD;background:#dbeeff}
+.poll-opt.selected{border-color:#378ADD;background:#dbeeff}
+.poll-radio{width:15px;height:15px;border-radius:50%;border:1px solid #d3d1c7;flex-shrink:0;transition:all .15s}
+.poll-opt.selected .poll-radio{background:#185FA5;border-color:#185FA5}
+.poll-opt-name{flex:1;font-size:13px;font-weight:500;color:#1a1a18}
+.poll-bar-wrap{flex:0 0 70px;height:5px;background:#f0ede8;border-radius:3px;overflow:hidden}
+.poll-bar{height:100%;border-radius:3px;background:#378ADD;transition:width .4s}
+.poll-pct{font-size:11px;color:#888;min-width:26px;text-align:right}
+.poll-footer{padding:8px 14px;border-top:1px solid #e5e3db;display:flex;align-items:center;justify-content:space-between}
+.poll-count{font-size:11px;color:#888}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:1rem}
+.stat-box{background:#f0ede8;border-radius:8px;padding:10px 12px}
+.stat-label{font-size:11px;color:#888;margin-bottom:4px}
+.stat-val{font-size:22px;font-weight:600;color:#1a1a18}
+.kr-header{padding:12px 14px;border-bottom:1px solid #e5e3db;display:flex;align-items:center;gap:8px}
+.kr-title{font-size:13px;font-weight:600;color:#1a1a18}
+.kr-rows{padding:10px 14px;display:flex;flex-direction:column;gap:8px}
+.kr-row{display:flex;align-items:center;gap:10px}
+.kr-rank{width:20px;font-size:11px;font-weight:500;color:#888;text-align:center}
+.kr-name{flex:1;font-size:13px;color:#1a1a18}
+.kr-barwrap{flex:0 0 100px;height:6px;background:#f0ede8;border-radius:3px;overflow:hidden}
+.kr-bar{height:100%;border-radius:3px;transition:width .5s}
+.kr-pct{font-size:11px;color:#888;min-width:30px;text-align:right}
+.kr-votes{font-size:11px;color:#aaa;min-width:36px;text-align:right}
+.section-label{font-size:10px;font-weight:600;color:#aaa;letter-spacing:.5px;text-transform:uppercase;margin:1rem 0 .5rem}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <div class="top-title">Pemilihan Pengurus Angkatan</div>
+  <div class="top-sub">IAI Ma'arif Darul Fikri Indramayu &middot; PT Travelbook</div>
+</div>
+<div class="container">
+
+<div style="margin:1rem 0">
+  <div class="phase-bar">
+    <button class="phase-btn active" id="pb-1" onclick="showPhase(1)"><i class="ti ti-clipboard-list" style="font-size:13px;display:block;margin:0 auto 2px"></i>Pendaftaran</button>
+    <button class="phase-btn" id="pb-2" onclick="showPhase(2)"><i class="ti ti-speakerphone" style="font-size:13px;display:block;margin:0 auto 2px"></i>Kandidat</button>
+    <button class="phase-btn" id="pb-3" onclick="showPhase(3)"><i class="ti ti-chart-bar" style="font-size:13px;display:block;margin:0 auto 2px"></i>Polling</button>
+    <button class="phase-btn" id="pb-4" onclick="showPhase(4)"><i class="ti ti-trophy" style="font-size:13px;display:block;margin:0 auto 2px"></i>Hasil</button>
+  </div>
+</div>
+
+<div class="panel active" id="panel-1">
+  <div class="notice notice-info"><i class="ti ti-info-circle" style="font-size:13px;vertical-align:-2px;margin-right:5px"></i><strong>Fase Pendaftaran Aktif.</strong> Tambahkan nama kandidat ke masing-masing posisi.</div>
+  <div id="positions-form"></div>
+  <div class="section-label" style="margin-top:1.25rem">PJ Mata Kuliah</div>
+  <div class="pos-card">
+    <div class="pos-header" onclick="toggleCard('matkul')">
+      <div class="pos-header-left">
+        <div class="pos-icon" style="background:#FAEEDA"><i class="ti ti-target" style="font-size:16px;color:#854F0B"></i></div>
+        <div><div class="pos-title">PJ Mata Kuliah</div><div class="pos-quota">1 PJ per mata kuliah</div></div>
+      </div>
+      <i class="ti ti-chevron-down" id="chev-matkul" style="font-size:14px;color:#bbb;transition:transform .2s"></i>
+    </div>
+    <div class="pos-body" id="body-matkul" style="display:none">
+      <div id="matkul-list"></div>
+      <button class="btn-secondary" style="font-size:12px;padding:6px 12px;margin-top:8px" onclick="addMatkul()"><i class="ti ti-plus" style="font-size:12px;margin-right:4px"></i>Tambah mata kuliah</button>
+    </div>
+  </div>
+  <div class="action-bar">
+    <button class="btn-primary" onclick="closeRegistration()"><i class="ti ti-lock" style="font-size:13px;margin-right:5px"></i>Tutup pendaftaran &amp; buka daftar</button>
+    <button class="btn-secondary" onclick="clearAll()">Reset semua</button>
+  </div>
+</div>
+
+<div class="panel" id="panel-2">
+  <div class="notice notice-success" id="reg-summary"></div>
+  <div id="kandidat-display"></div>
+  <div class="action-bar">
+    <button class="btn-primary" onclick="openPolling()"><i class="ti ti-player-play" style="font-size:13px;margin-right:5px"></i>Buka polling ketua angkatan</button>
+    <button class="btn-secondary" onclick="showPhase(1)"><i class="ti ti-edit" style="font-size:13px;margin-right:5px"></i>Edit pendaftaran</button>
+  </div>
+</div>
+
+<div class="panel" id="panel-3">
+  <div class="notice notice-warn"><i class="ti ti-speakerphone" style="font-size:13px;vertical-align:-2px;margin-right:5px"></i><strong>Polling Ketua Angkatan sedang berlangsung.</strong> Klik kandidat pilihanmu.</div>
+  <div class="poll-card">
+    <div class="poll-header">
+      <div class="poll-title"><i class="ti ti-crown" style="font-size:14px;vertical-align:-2px;margin-right:6px"></i>Pilih Ketua Angkatan</div>
+      <div class="poll-meta" id="poll-meta">Belum ada suara masuk</div>
+    </div>
+    <div class="poll-opts" id="poll-opts"></div>
+    <div class="poll-footer">
+      <span class="poll-count" id="poll-count-label">Klik kandidat untuk memilih</span>
+      <button class="btn-primary" style="font-size:12px;padding:6px 14px" onclick="showPhase(4)">Lihat hasil <i class="ti ti-arrow-right" style="font-size:12px;margin-left:4px"></i></button>
+    </div>
+  </div>
+  <div class="section-label">Kandidat posisi lain</div>
+  <div id="other-positions-display"></div>
+</div>
+
+<div class="panel" id="panel-4">
+  <div class="notice notice-success"><i class="ti ti-trophy" style="font-size:13px;vertical-align:-2px;margin-right:5px"></i><strong>Hasil Polling Ketua Angkatan.</strong></div>
+  <div class="summary-grid">
+    <div class="stat-box"><div class="stat-label">Total pemilih</div><div class="stat-val" id="res-total">0</div></div>
+    <div class="stat-box"><div class="stat-label">Kandidat ketua</div><div class="stat-val" id="res-cands">0</div></div>
+    <div class="stat-box"><div class="stat-label">Status</div><div class="stat-val" style="font-size:14px;padding-top:4px" id="res-status">Berlangsung</div></div>
+  </div>
+  <div class="poll-card">
+    <div class="kr-header"><i class="ti ti-chart-bar" style="font-size:15px;color:#888"></i><span class="kr-title">Rekap suara — Ketua Angkatan</span></div>
+    <div class="kr-rows" id="result-rows"></div>
+  </div>
+  <div class="section-label">Pengurus terpilih (posisi lain)</div>
+  <div id="other-elected"></div>
+  <div class="action-bar">
+    <button class="btn-primary" onclick="showPhase(3)"><i class="ti ti-arrow-left" style="font-size:13px;margin-right:5px"></i>Kembali ke polling</button>
+    <button class="btn-danger" onclick="resetPolling()">Reset polling</button>
+  </div>
+</div>
+
+</div>
+<script>
+const POSITIONS=[
+  {id:'ketua',label:'Ketua Angkatan',quota:'1 orang',icon:'ti-crown',bg:'#EEEDFE',ic:'#534AB7',max:6},
+  {id:'wakil',label:'Wakil Ketua',quota:'1 orang',icon:'ti-users',bg:'#E1F5EE',ic:'#0F6E56',max:6},
+  {id:'sekretaris',label:'Sekretaris',quota:'1-2 orang',icon:'ti-clipboard',bg:'#E6F1FB',ic:'#185FA5',max:6},
+  {id:'bendahara',label:'Bendahara',quota:'1-2 orang',icon:'ti-wallet',bg:'#EAF3DE',ic:'#3B6D11',max:6},
+  {id:'akademik',label:'Divisi Akademik',quota:'2-3 orang',icon:'ti-book',bg:'#FAEEDA',ic:'#854F0B',max:6},
+  {id:'absensi',label:'PJ Absensi',quota:'1-2 orang',icon:'ti-checkbox',bg:'#FBEAF0',ic:'#993556',max:6},
+  {id:'digital',label:'Divisi Digital',quota:'2-3 orang',icon:'ti-device-laptop',bg:'#E6F1FB',ic:'#185FA5',max:6},
+  {id:'sosial',label:'Divisi Sosial & Kesejahteraan',quota:'2-3 orang',icon:'ti-confetti',bg:'#FCEBEB',ic:'#A32D2D',max:6},
+];
+let state={candidates:{},matkul:[],votes:{},myVote:null,phase:1};
+POSITIONS.forEach(p=>{state.candidates[p.id]=[];});
+function save(){try{localStorage.setItem('angkatan_state',JSON.stringify(state));}catch(e){}}
+function load(){try{const d=localStorage.getItem('angkatan_state');if(d){const s=JSON.parse(d);Object.assign(state,s);}}catch(e){}}
+function getInitials(name){return name.trim().split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?';}
+function renderForms(){const wrap=document.getElementById('positions-form');wrap.innerHTML='';POSITIONS.forEach(pos=>{const cands=state.candidates[pos.id]||[];const div=document.createElement('div');div.className='pos-card';const countBadge=cands.length>0?'<span class="pos-count" style="background:#dcf5e7;color:#0F6E56">'+cands.length+' kandidat</span>':'<span class="pos-count" style="background:#f0ede8;color:#888">Belum ada</span>';div.innerHTML='<div class="pos-header" onclick="toggleCard(''+pos.id+'')"><div class="pos-header-left"><div class="pos-icon" style="background:'+pos.bg+'"><i class="ti '+pos.icon+'" style="font-size:16px;color:'+pos.ic+'"></i></div><div><div class="pos-title">'+pos.label+'</div><div class="pos-quota">'+pos.quota+'</div></div></div><div style="display:flex;align-items:center;gap:8px">'+countBadge+'<i class="ti ti-chevron-down" id="chev-'+pos.id+'" style="font-size:14px;color:#bbb;transition:transform .2s"></i></div></div><div class="pos-body" id="body-'+pos.id+'" style="display:none"><div id="clist-'+pos.id+'">'+renderCandidateRows(pos.id)+'</div><div class="add-row" id="addrow-'+pos.id+'"><input type="text" placeholder="Nama kandidat..." id="inp-'+pos.id+'" onkeydown="if(event.key==='Enter')addCandidate(''+pos.id+'')"><button class="add-btn" onclick="addCandidate(''+pos.id+'')"><i class="ti ti-plus" style="font-size:12px"></i> Tambah</button></div></div>';wrap.appendChild(div);});}
+function renderCandidateRows(posId){const cands=state.candidates[posId]||[];if(!cands.length)return'<div style="font-size:12px;color:#aaa;padding:6px 0">Belum ada kandidat</div>';return cands.map((name,i)=>'<div class="candidate-row"><div class="cand-num">'+(i+1)+'</div><div class="cand-name">'+name+'</div><button class="cand-del" onclick="removeCandidate(''+posId+'','+i+')"><i class="ti ti-x" style="font-size:13px"></i></button></div>').join('');}
+function toggleCard(id){const body=document.getElementById('body-'+id);const chev=document.getElementById('chev-'+id);if(!body)return;const open=body.style.display!=='none';body.style.display=open?'none':'block';if(chev)chev.style.transform=open?'':'rotate(180deg)';}
+function addCandidate(posId){const inp=document.getElementById('inp-'+posId);if(!inp)return;const name=inp.value.trim();if(!name)return;state.candidates[posId].push(name);save();renderForms();document.getElementById('body-'+posId).style.display='block';const chev=document.getElementById('chev-'+posId);if(chev)chev.style.transform='rotate(180deg)';const newInp=document.getElementById('inp-'+posId);if(newInp)newInp.focus();}
+function removeCandidate(posId,idx){state.candidates[posId].splice(idx,1);save();renderForms();document.getElementById('body-'+posId).style.display='block';const chev=document.getElementById('chev-'+posId);if(chev)chev.style.transform='rotate(180deg)';}
+function addMatkul(){state.matkul.push({mk:'',pj:''});save();renderMatkulList();}
+function renderMatkulList(){const wrap=document.getElementById('matkul-list');if(!wrap)return;if(!state.matkul.length){wrap.innerHTML='<div style="font-size:12px;color:#aaa;padding:4px 0">Belum ada mata kuliah ditambahkan</div>';return;}wrap.innerHTML=state.matkul.map((m,i)=>'<div class="matkul-row"><input placeholder="Nama mata kuliah" value="'+m.mk+'" oninput="updateMatkul('+i+','mk',this.value)" style="flex:1.5"><input placeholder="Nama PJ" value="'+m.pj+'" oninput="updateMatkul('+i+','pj',this.value)"><button class="matkul-del" onclick="removeMatkul('+i+')"><i class="ti ti-x" style="font-size:13px"></i></button></div>').join('');}
+function updateMatkul(i,field,val){state.matkul[i][field]=val;save();}
+function removeMatkul(i){state.matkul.splice(i,1);save();renderMatkulList();}
+function clearAll(){if(!confirm('Reset semua data kandidat?'))return;POSITIONS.forEach(p=>{state.candidates[p.id]=[];});state.matkul=[];save();renderForms();renderMatkulList();}
+function closeRegistration(){const total=POSITIONS.reduce((s,p)=>s+(state.candidates[p.id]||[]).length,0);if(total===0){alert('Belum ada kandidat yang didaftarkan!');return;}showPhase(2);}
+function renderKandidatDisplay(){const wrap=document.getElementById('kandidat-display');const summary=document.getElementById('reg-summary');const total=POSITIONS.reduce((s,p)=>s+(state.candidates[p.id]||[]).length,0);summary.innerHTML='<i class="ti ti-check" style="font-size:13px;vertical-align:-2px;margin-right:5px"></i><strong>Pendaftaran ditutup.</strong> Total '+total+' kandidat terdaftar.';wrap.innerHTML='';POSITIONS.forEach(pos=>{const cands=state.candidates[pos.id]||[];if(!cands.length)return;const div=document.createElement('div');div.className='pos-card';div.style.marginBottom='10px';div.innerHTML='<div class="pos-header" style="cursor:default"><div class="pos-header-left"><div class="pos-icon" style="background:'+pos.bg+'"><i class="ti '+pos.icon+'" style="font-size:16px;color:'+pos.ic+'"></i></div><div><div class="pos-title">'+pos.label+'</div><div class="pos-quota">'+pos.quota+'</div></div></div><span class="pos-count" style="background:#dcf5e7;color:#0F6E56">'+cands.length+' kandidat</span></div><div class="pos-body" style="display:block">'+cands.map((name,i)=>'<div class="candidate-row"'+(i===cands.length-1?' style="border-bottom:none"':'')+'><div class="cand-num">'+(i+1)+'</div><div style="width:28px;height:28px;border-radius:50%;background:'+pos.bg+';display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:'+pos.ic+';flex-shrink:0">'+getInitials(name)+'</div><div class="cand-name">'+name+'</div></div>').join('')+'</div>';wrap.appendChild(div);});if(state.matkul.length){const mk=document.createElement('div');mk.className='pos-card';mk.style.marginBottom='10px';mk.innerHTML='<div class="pos-header" style="cursor:default"><div class="pos-header-left"><div class="pos-icon" style="background:#FAEEDA"><i class="ti ti-target" style="font-size:16px;color:#854F0B"></i></div><div><div class="pos-title">PJ Mata Kuliah</div></div></div><span class="pos-count" style="background:#dcf5e7;color:#0F6E56">'+state.matkul.length+' matkul</span></div><div class="pos-body" style="display:block">'+state.matkul.map((m,i)=>'<div class="candidate-row"'+(i===state.matkul.length-1?' style="border-bottom:none"':'')+'><div class="cand-num">'+(i+1)+'</div><div style="flex:1"><div style="font-size:13px;font-weight:500">'+( m.mk||'—')+'</div><div style="font-size:11px;color:#888">PJ: '+(m.pj||'—')+'</div></div></div>').join('')+'</div>';wrap.appendChild(mk);}}
+function openPolling(){const ketuaCands=state.candidates['ketua']||[];if(!ketuaCands.length){alert('Belum ada kandidat Ketua Angkatan!');return;}ketuaCands.forEach(name=>{if(state.votes[name]===undefined)state.votes[name]=0;});save();renderPolling();showPhase(3);}
+function renderPolling(){const ketuaCands=state.candidates['ketua']||[];const wrap=document.getElementById('poll-opts');const totalVotes=Object.values(state.votes).reduce((a,b)=>a+b,0);wrap.innerHTML=ketuaCands.map(name=>{const v=state.votes[name]||0;const pct=totalVotes?Math.round(v/totalVotes*100):0;const sel=state.myVote===name?'selected':'';return'<div class="poll-opt '+sel+'" onclick="castVote(''+name+'')"><div class="poll-radio"></div><div style="width:30px;height:30px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#534AB7;flex-shrink:0">'+getInitials(name)+'</div><div class="poll-opt-name">'+name+'</div><div class="poll-bar-wrap"><div class="poll-bar" style="width:'+pct+'%"></div></div><div class="poll-pct">'+(totalVotes?pct+'%':'—')+'</div></div>';}).join('');const meta=document.getElementById('poll-meta');const lbl=document.getElementById('poll-count-label');if(meta)meta.textContent=totalVotes?totalVotes+' suara masuk':'Belum ada suara';if(lbl)lbl.textContent=state.myVote?'Pilihanmu: '+state.myVote:'Klik kandidat untuk memilih';const otherWrap=document.getElementById('other-positions-display');if(otherWrap){otherWrap.innerHTML='';POSITIONS.filter(p=>p.id!=='ketua').forEach(pos=>{const cands=state.candidates[pos.id]||[];if(!cands.length)return;const d=document.createElement('div');d.style.cssText='background:#fff;border:1px solid #e5e3db;border-radius:12px;padding:10px 14px;margin-bottom:8px';d.innerHTML='<div style="font-size:12px;font-weight:600;color:#888;margin-bottom:6px"><i class="ti '+pos.icon+'" style="font-size:12px;margin-right:5px"></i>'+pos.label+'</div>'+cands.map(n=>'<div style="display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px;color:#1a1a18"><div style="width:22px;height:22px;border-radius:50%;background:'+pos.bg+';display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;color:'+pos.ic+'">'+getInitials(n)+'</div>'+n+'</div>').join('');otherWrap.appendChild(d);});}}
+function castVote(name){if(state.myVote){state.votes[state.myVote]=Math.max(0,(state.votes[state.myVote]||0)-1);}state.myVote=name;state.votes[name]=(state.votes[name]||0)+1;save();renderPolling();}
+function renderResults(){const ketuaCands=state.candidates['ketua']||[];const totalVotes=Object.values(state.votes).reduce((a,b)=>a+b,0);const sorted=ketuaCands.map(n=>({name:n,votes:state.votes[n]||0})).sort((a,b)=>b.votes-a.votes);const maxV=sorted[0]?.votes||1;const colors=['#1D9E75','#378ADD','#EF9F27','#D85A30','#7F77DD','#D4537E'];document.getElementById('res-total').textContent=totalVotes;document.getElementById('res-cands').textContent=ketuaCands.length;document.getElementById('res-status').textContent='Berlangsung';const rows=document.getElementById('result-rows');rows.innerHTML=sorted.map((c,i)=>{const pct=totalVotes?Math.round(c.votes/totalVotes*100):0;const barPct=maxV?Math.round(c.votes/maxV*100):0;const medals=['🥇','🥈','🥉'];return'<div class="kr-row"><div class="kr-rank">'+(medals[i]||i+1)+'</div><div style="width:26px;height:26px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#534AB7;flex-shrink:0">'+getInitials(c.name)+'</div><div class="kr-name">'+c.name+'</div><div class="kr-barwrap"><div class="kr-bar" style="width:'+barPct+'%;background:'+colors[i]+('</div></div><div class="kr-pct">'+(totalVotes?pct+'%':'—')+'</div><div class="kr-votes">'+c.votes+' suara</div></div>');}).join('');const other=document.getElementById('other-elected');other.innerHTML='';POSITIONS.filter(p=>p.id!=='ketua').forEach(pos=>{const cands=state.candidates[pos.id]||[];if(!cands.length)return;const d=document.createElement('div');d.style.cssText='background:#fff;border:1px solid #e5e3db;border-radius:12px;padding:10px 14px;margin-bottom:8px';d.innerHTML='<div style="font-size:12px;font-weight:600;color:#888;margin-bottom:6px"><i class="ti '+pos.icon+'" style="font-size:12px;margin-right:5px"></i>'+pos.label+'</div>'+cands.map(n=>'<div style="display:flex;align-items:center;gap:8px;padding:3px 0;font-size:13px">'+n+'</div>').join('');other.appendChild(d);});}
+function resetPolling(){if(!confirm('Reset semua data polling?'))return;state.votes={};state.myVote=null;save();showPhase(3);}
+function showPhase(n){state.phase=n;[1,2,3,4].forEach(i=>{document.getElementById('panel-'+i).classList.toggle('active',i===n);const pb=document.getElementById('pb-'+i);pb.classList.remove('active','done');if(i===n)pb.classList.add('active');else if(i<n)pb.classList.add('done');});if(n===1){renderForms();renderMatkulList();}if(n===2)renderKandidatDisplay();if(n===3)renderPolling();if(n===4)renderResults();}
+load();renderForms();renderMatkulList();if(state.phase>1)showPhase(state.phase);
+</script>
+</body>
+</html>
